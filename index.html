@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e8614a" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Primary meta -->
+    <title>Whoadunit — Malaysian Representative Directory</title>
+    <meta name="description" content="Find your Malaysian MP and ADUN, learn what they do, and contact them. Built on open data." />
+    <link rel="canonical" href="https://delacrixmorgan.github.io/whoadunit.github.io/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Whoadunit" />
+    <meta property="og:title" content="Whoadunit — Malaysian Representative Directory" />
+    <meta property="og:description" content="Find your Malaysian MP and ADUN, learn what they do, and contact them. Built on open data." />
+    <meta property="og:url" content="https://delacrixmorgan.github.io/whoadunit.github.io/" />
+    <meta property="og:image" content="https://delacrixmorgan.github.io/whoadunit.github.io/og-image.png" />
+    <meta name="twitter:image" content="https://delacrixmorgan.github.io/whoadunit.github.io/og-image.png" />
+    <meta property="og:locale" content="en_MY" />
+    <meta property="og:locale:alternate" content="ms_MY" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Whoadunit — Malaysian Representative Directory" />
+    <meta name="twitter:description" content="Find your Malaysian MP and ADUN, learn what they do, and contact them. Built on open data." />
+    <meta name="twitter:image" content="https://delacrixmorgan.github.io/whoadunit.github.io/og-image.png" />
+
+    <!-- JSON-LD: WebSite with SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Whoadunit",
+      "description": "Malaysian ADUN & MP Directory — Search and explore elected representatives across Malaysia.",
+      "url": "https://delacrixmorgan.github.io/whoadunit.github.io/",
+      "inLanguage": ["en", "ms"],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://delacrixmorgan.github.io/whoadunit.github.io/find?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- GitHub Pages SPA: restore path after 404.html redirect -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      }(window.location));
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Analytics -->
+    <script data-goatcounter="https://delacrixmorgan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>

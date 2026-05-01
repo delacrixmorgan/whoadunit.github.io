@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/tmp/xlsx_env/bin/python -c ' *)",
+      "Bash(python3 -c \"import json; d=json.load\\(open\\('representatives_2022.json'\\)\\); print\\(json.dumps\\(d[0], indent=2\\)\\); print\\(f'\\\\nTotal: {len\\(d\\)}'\\)\")",
+      "Skill(impeccable)",
+      "Skill(impeccable:*)",
+      "Bash(node .claude/skills/impeccable/scripts/load-context.mjs)",
+      "WebFetch(domain:mymp.org.my)",
+      "Bash(python3 -c ' *)",
+      "Bash(node /Users/morgan/Documents/Web/whoadunit-www/.claude/skills/impeccable/scripts/load-context.mjs)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173 -o /dev/null -w \"%{http_code}\\\\n\")",
+      "Bash(grep -nE \"['\\\\\"][A-Z][a-zA-Z' ]{6,}['\\\\\"]\" src/pages src/components)",
+      "Bash(curl -s \"http://localhost:5174/\" -o /tmp/home.html)",
+      "Read(//tmp/**)",
+      "Bash(node -e ' *)",
+      "Bash(node /tmp/verify-i18n.mjs)",
+      "Bash(grep -nE \"['\\\\\"\\\\\\\\\\\\`]\\([A-Z][a-z]+[ '][a-zA-Z ]+\\){2,}['\\\\\"\\\\\\\\\\\\`]\" src/pages src/components)",
+      "Bash(node /tmp/diff-i18n.mjs)",
+      "Bash(kill %1)",
+      "Bash(pkill -f \"vite\")"
+    ],
+    "additionalDirectories": [
+      "/Users/morgan/Documents/Web/whoadunit-www",
+      "/tmp",
+      "/private/tmp"
+    ]
+  }
+}
