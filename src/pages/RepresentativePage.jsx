@@ -2,9 +2,10 @@ import { useCallback, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useRepresentatives } from '../hooks/useRepresentatives.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
-import { useT } from '../i18n/LanguageContext.jsx'
+import { useLanguage, useT, makeT } from '../i18n/LanguageContext.jsx'
 import DecoBlob from '../components/DecoBlob.jsx'
 import ContactCard from '../components/ContactCard.jsx'
+import TemplateLangToggle from '../components/TemplateLangToggle.jsx'
 import { buildTemplates } from '../lib/emailTemplates.js'
 
 // Web Share API support (native share sheet on mobile; falls back to mailto elsewhere)
@@ -433,9 +434,16 @@ function SectionTemplates({ person, kind, seat, t }) {
     ? t('representative.templates_section.eyebrow_adun')
     : t('representative.templates_section.eyebrow_mp')
 
+  // Template language is scoped to this widget — defaults to the site language
+  // but can be toggled independently so the reader can compose the email in the
+  // recipient's preferred language.
+  const { lang } = useLanguage()
+  const [tplLang, setTplLang] = useState(lang)
+  const tt = useMemo(() => makeT(tplLang), [tplLang])
+
   const templates = useMemo(
-    () => buildTemplates(isAdun ? 'adun' : 'mp', t, person.name, seatName),
-    [isAdun, t, person.name, seatName],
+    () => buildTemplates(isAdun ? 'adun' : 'mp', tt, person.name, seatName),
+    [isAdun, tt, person.name, seatName],
   )
 
   const [activeId, setActiveId] = useState(templates[0].id)
@@ -527,6 +535,7 @@ function SectionTemplates({ person, kind, seat, t }) {
                 <div className="etm-chrome__dot" />
               </div>
               <span className="etm-chrome__title">{t('representative.templates_section.new_message')}</span>
+              <TemplateLangToggle lang={tplLang} setLang={setTplLang} />
             </div>
 
             {/* Header fields */}

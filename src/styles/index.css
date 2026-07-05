@@ -2256,6 +2256,46 @@ input, select, textarea { font-family: inherit; }
   display: flex; flex-direction: column; gap: 0.25rem;
 }
 
+/* Per-template EN/BM toggle — lives inside the vivid window-chrome bar, so it
+   inverts the nav toggle: translucent-paper track + paper thumb + ink active
+   text, echoing the chrome dots/title so it reads as part of the bar. */
+.etm-lang {
+  position: relative;
+  display: inline-flex; align-items: stretch; flex-shrink: 0;
+  padding: 2px;
+  background: rgba(253, 249, 244, 0.16);
+  border-radius: var(--r-pill);
+  font-size: 0.62rem; letter-spacing: 0.04em;
+  isolation: isolate;
+}
+.etm-lang-thumb {
+  position: absolute; top: 2px; bottom: 2px; left: 2px;
+  width: calc(50% - 2px);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(26, 23, 20, 0.18);
+  transform: translateX(0);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+.etm-lang[data-lang="ms"] .etm-lang-thumb { transform: translateX(100%); }
+.etm-lang-btn {
+  position: relative; z-index: 1;
+  background: none; border: none;
+  padding: 0.16rem 0.5rem;
+  color: rgba(253, 249, 244, 0.72); font-weight: 700;
+  font-size: inherit; font-family: inherit; letter-spacing: inherit;
+  cursor: pointer; transition: color 0.25s ease;
+  min-width: 1.85rem;
+}
+.etm-lang-btn:hover:not(.is-active) { color: var(--paper); }
+.etm-lang-btn.is-active { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .etm-lang-thumb { transition: none; }
+  .etm-lang-btn { transition: none; }
+}
+
 /* Topic-button pieces that only exist on HomePage (info column + hint + chevron) */
 .etm-topic-btn__info {
   flex: 1; min-width: 0;

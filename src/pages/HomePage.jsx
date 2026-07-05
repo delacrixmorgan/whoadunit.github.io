@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useRepresentatives } from '../hooks/useRepresentatives.js'
 import { groupSearch, getRandomTips } from '../lib/search.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
-import { useT } from '../i18n/LanguageContext.jsx'
+import { useLanguage, useT, makeT } from '../i18n/LanguageContext.jsx'
 import { buildTemplates, segmentsToPlainText } from '../lib/emailTemplates.js'
 import StepPill from '../components/StepPill.jsx'
 import RepCard from '../components/RepCard.jsx'
@@ -12,6 +12,7 @@ import StatBlock from '../components/StatBlock.jsx'
 import DecoBlob from '../components/DecoBlob.jsx'
 import Reveal from '../components/Reveal.jsx'
 import CopyButton from '../components/CopyButton.jsx'
+import TemplateLangToggle from '../components/TemplateLangToggle.jsx'
 
 const SUGGESTION_LIMIT = 6
 
@@ -401,9 +402,13 @@ function Step5Share({ seat, t }) {
 
 function EmailTemplateMerged({ seat, t }) {
   const seatName = `${seat?.federalSeatCode ?? ''} ${seat?.federalSeatName ?? ''}`.trim()
+  // Template language scoped to this preview, defaulting to the site language.
+  const { lang } = useLanguage()
+  const [tplLang, setTplLang] = useState(lang)
+  const tt = useMemo(() => makeT(tplLang), [tplLang])
   const templates = useMemo(
-    () => buildTemplates('mp', t, '[Representative Name]', seatName),
-    [t, seatName],
+    () => buildTemplates('mp', tt, '[Representative Name]', seatName),
+    [tt, seatName],
   )
   const [activeId, setActiveId] = useState(templates[0].id)
   const [fading, setFading] = useState(false)
@@ -437,6 +442,7 @@ function EmailTemplateMerged({ seat, t }) {
             <span className="etm-chrome__dot" />
           </div>
           <span className="etm-chrome__title">{t('representative.templates_section.new_message')}</span>
+          <TemplateLangToggle lang={tplLang} setLang={setTplLang} />
         </div>
 
         <div className="etm-fields">

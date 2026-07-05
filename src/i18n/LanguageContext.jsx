@@ -46,6 +46,20 @@ function readInitialLang() {
 
 const bundles = { en, ms }
 
+// Non-reactive translator bound to an explicit language (with EN fallback).
+// Used to localise a single widget — e.g. the email template — independently of
+// the globally selected site language.
+export function makeT(lang) {
+  const bundle = bundles[lang] || bundles.en
+  return (key, fallback) => {
+    const primary = readKey(bundle, key)
+    if (primary != null) return primary
+    const enFallback = readKey(bundles.en, key)
+    if (enFallback != null) return enFallback
+    return fallback ?? key
+  }
+}
+
 export function LanguageProvider({ children }) {
   const [lang, setLangState] = useState(readInitialLang)
 
