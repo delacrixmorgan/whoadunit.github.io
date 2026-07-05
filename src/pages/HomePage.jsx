@@ -344,9 +344,19 @@ function Step5Share({ seat, t }) {
   const shareKey = hasAdun ? 'home.step5_share.share_text' : 'home.step5_share.share_text_ft'
   const shareText = t(shareKey)(seat.federalSeatName)
 
+  const canNativeShare = typeof navigator !== 'undefined' && !!navigator.share
+
   const handleWhatsApp = () => {
     const url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`
     window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
+  const handleNativeShare = async () => {
+    try {
+      await navigator.share({ title: 'Whoadunit', text: shareText, url: shareUrl })
+    } catch (_) {
+      /* user cancelled (AbortError) or share failed; silently no-op */
+    }
   }
 
   return (
@@ -362,11 +372,17 @@ function Step5Share({ seat, t }) {
               <button type="button" className="btn btn--white" onClick={handleWhatsApp}>
                 {t('home.step5_share.whatsapp_btn')}
               </button>
-              <CopyButton
-                value={shareUrl}
-                label={t('home.step5_share.copy_link')}
-                copiedLabel={t('home.step5_share.copy_link_copied')}
-              />
+              {canNativeShare ? (
+                <button type="button" className="btn btn--ghost-white" onClick={handleNativeShare}>
+                  {t('home.step5_share.native_share_btn')}
+                </button>
+              ) : (
+                <CopyButton
+                  value={shareUrl}
+                  label={t('home.step5_share.copy_link')}
+                  copiedLabel={t('home.step5_share.copy_link_copied')}
+                />
+              )}
             </div>
           </div>
         </Reveal>

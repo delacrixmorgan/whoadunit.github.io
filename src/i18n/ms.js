@@ -122,6 +122,7 @@ const ms = {
       share_text: (seatName) => `Ramai dari kita tak kenal MP sendiri — dan kita ada ADUN juga. Jumpa kedua-duanya untuk ${seatName} dalam 30 saat:`,
       share_text_ft: (seatName) => `Ramai rakyat Malaysia tak kenal MP sendiri. Jumpa MP saya untuk ${seatName} dalam 10 saat — cuba:`,
       whatsapp_btn: 'Kongsi di WhatsApp →',
+      native_share_btn: 'Kongsi →',
       copy_link: 'Salin pautan',
       copy_link_copied: '✓ Pautan disalin',
       deeper_label: 'Mahu mendalami lagi?',

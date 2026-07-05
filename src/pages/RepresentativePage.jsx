@@ -7,6 +7,9 @@ import DecoBlob from '../components/DecoBlob.jsx'
 import ContactCard from '../components/ContactCard.jsx'
 import { buildTemplates } from '../lib/emailTemplates.js'
 
+// Web Share API support (native share sheet on mobile; falls back to mailto elsewhere)
+const canNativeShare = typeof navigator !== 'undefined' && !!navigator.share
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function RepresentativePage() {
@@ -301,7 +304,7 @@ function SuggestModal({ person, kind, onClose, t }) {
     setSubmitted(true)
   }
 
-  const handleEmail = (e) => {
+  const handleEmail = async (e) => {
     e.preventDefault()
 
     const body =
@@ -313,6 +316,18 @@ function SuggestModal({ person, kind, onClose, t }) {
       (source ? `Source / evidence: ${source}\n` : '') +
       (yourEmail ? `Submitted by: ${yourEmail}\n` : '') +
       `\n---\nSubmitted via Whoadunit representative page.`
+
+    if (canNativeShare) {
+      try {
+        // Web Share has no recipient field — prepend it into the text.
+        await navigator.share({ title: titleRaw, text: `To: ${FEEDBACK_EMAIL}\n\n${body}` })
+        setSubmitted(true)
+      } catch (_) {
+        /* cancelled/failed — leave form open so the user can retry */
+      }
+      return
+    }
+
     const mailtoUrl = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(titleRaw)}&body=${encodeURIComponent(body)}`
     window.location.href = mailtoUrl
     setSubmitted(true)
@@ -478,6 +493,16 @@ function SectionTemplates({ person, kind, seat, t }) {
     }).catch(() => {})
   }
 
+  async function handleShareEmail() {
+    // Web Share has no recipient field — prepend it into the text.
+    const text = repEmail ? `To: ${repEmail}\n\n${plainBody}` : plainBody
+    try {
+      await navigator.share({ title: subject, text })
+    } catch (_) {
+      /* user cancelled (AbortError) or share failed; silently no-op */
+    }
+  }
+
   return (
     <section className="rep-section" style={{ background: bgVar }}>
       <div className="rep-sec-inner">
@@ -547,14 +572,24 @@ function SectionTemplates({ person, kind, seat, t }) {
                     ? t('representative.templates_section.copied')
                     : t('representative.templates_section.copy_btn')}
                 </button>
-                <a
-                  className={`etm-mailto-btn etm-mailto-btn--${tone}`}
-                  href={mailtoHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t('representative.templates_section.open_in_mail')}
-                </a>
+                {canNativeShare ? (
+                  <button
+                    type="button"
+                    className={`etm-mailto-btn etm-mailto-btn--${tone}`}
+                    onClick={handleShareEmail}
+                  >
+                    {t('representative.templates_section.open_in_mail')}
+                  </button>
+                ) : (
+                  <a
+                    className={`etm-mailto-btn etm-mailto-btn--${tone}`}
+                    href={mailtoHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t('representative.templates_section.open_in_mail')}
+                  </a>
+                )}
               </div>
             </div>
           </div>

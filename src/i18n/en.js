@@ -130,6 +130,7 @@ const en = {
       share_text: (seatName) => `Most of us can't name our MP — and we each have an ADUN too. Found both for ${seatName} in 30 seconds:`,
       share_text_ft: (seatName) => `Most Malaysians can't name their MP. Found mine for ${seatName} in 10 seconds — try yours:`,
       whatsapp_btn: 'Share on WhatsApp →',
+      native_share_btn: 'Share →',
       copy_link: 'Copy link',
       copy_link_copied: '✓ Link copied',
       deeper_label: 'Want to go deeper?',
