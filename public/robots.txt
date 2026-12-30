@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://delacrixmorgan.github.io/whoadunit.github.io/sitemap.xml

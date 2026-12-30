@@ -1,229 +1,111 @@
-# Whoadunit - Malaysia ADUN and MP Directory 🇲🇾
+# Whoadunit
 
-> Your rep, your voice. Jom kenal 💪
+Find your MP and ADUN in Malaysia, and how to contact them.
 
-Whoadunit helps you find your MP and ADUN, understand what they actually do, and contact them. It's built for people who've heard of these roles but don't really know the difference—and are mildly skeptical that it matters. The goal is simple: you arrive clueless, you leave with a name, a contact, and the confidence to use it.
+**Live site:** https://delacrixmorgan.github.io/whoadunit.github.io/
 
-Built on open data sourced from Wikipedia. Maintained by volunteers. Approachable, empowering, playful—like a knowledgeable friend explaining democracy, not a professor or a civil servant.
+Type your neighbourhood and Whoadunit shows the two people who speak for you: your Member of Parliament (MP) and your state assembly member (ADUN). It covers all 822 seats: 222 MPs and 600 ADUNs. It's run by volunteers and isn't connected to any party or government body.
 
-![Whoadunit Homepage](/screenshots/0_homepage.png)
-![Whoadunit Learn](/screenshots/1_learn.png)
-![Whoadunit Adun](/screenshots/2_adun.png)
-![Whoadunit Contact](/screenshots/3_contact.png)
+![The homepage, with a search box and two tickets: one for the MP and one for the ADUN](screenshots/home.png)
 
----
-
-## 👥 Who is this for?
-
-- **Young adults, students, first-time voters** — You've heard of MPs and ADUNs but don't know what they actually do or how to reach them.
-- **School teachers** — Use this site in civic education lessons on a projector, with the whole class following along.
-- **Curious citizens** — On a phone, skeptical this topic is relevant to you, definitely not reading a wall of text.
-
-If you've ever wondered "Who represents me?" or "What's the difference between federal and state?" — this is for you.
+| One state | One seat | Missing details |
+|---|---|---|
+| ![Every seat in Selangor beside a plan of the states](screenshots/state.png) | ![An ADUN's page with contact details and sources](screenshots/seat.png) | ![Sabah's missing phone numbers, emails and addresses](screenshots/help.png) |
 
 ---
 
-## ✨ What You Can Do
+## What's on the site
 
-### 1. Find → Your Representatives
-Search by constituency to discover **your** MP and ADUN. Democracy is abstract until it has a name and a face.
+| Address | Page |
+|---|---|
+| `/` | Search, who to call, latest updates, states and missing details |
+| `/states/`, `/states/selangor/` | Every seat in a state |
+| `/rep/P161/`, `/rep/JHR-N13/` | One seat: who holds it, how to contact them and where the details came from |
+| `/updates/` | Every change to the data |
+| `/help/`, `/help/sabah/` | Contact details we're missing |
+| `/about/` | What MPs and ADUNs do, and how we collect and check the data |
+| `/data/` | The data as CSV and JSON files |
 
-### 2. Understand → What They Do
-Learn through real examples, not definitions:
-- **Blocked drain?** That's your ADUN.
-- **GST changed your grocery bill?** That's your MP.
+Every page is also in Bahasa Malaysia, under `/ms/`, such as `/ms/states/selangor/`.
 
-Interactive, visual, bite-sized explanations—not a textbook.
+A seat's address never changes, even when someone new is elected.
 
-### 3. Act → Contact Them
-Every path ends with action: an email address, a phone number, a door to knock on. Copy it. Use it.
-
-### 4. Contribute → Make It Better
-Help fill in missing contact details, improve translations, or contribute code. This is built by volunteers, for citizens.
-
----
-
-## 🎨 Design Principles
-
-Whoadunit isn't built like a government portal or a Wikipedia article. It's designed as a **civic playground**—a museum you walk through, with the energy of a science centre.
-
-1. **Show, don't lecture.** Every explanation is interactive, visual, or bite-sized. If it reads like a textbook paragraph, we rewrite it as a chart, a step, or a callout.
-
-2. **Make it personal fast.** Democracy is abstract until it has a name and a face. The first thing you do is find *your* representative—not learn a definition.
-
-3. **Teach through examples, not definitions.** Abstract roles become real through concrete situations. Every role explanation includes at least three real-life issue examples.
-
-4. **Action at the end of every path.** Learning is not the goal; doing something is. Every flow ends with a clear, copyable action: an email address, a phone number, a door to knock on.
-
-5. **Museum, not manual.** Information arrives in discrete, discoverable moments—cards, scroll-driven reveals, charts with personality—not as a document to read top-to-bottom.
-
-6. **Radically accessible.** Works on a projector in a classroom, on a five-year-old Android phone on a slow connection, and for users who need screen readers or high contrast. Bilingual-ready (Bahasa Malaysia and English) from the start, not bolted on later.
+There are also three files for reuse: `/data/representatives.csv`, `/data/representatives.json`, and `/llms.txt`, which explains the site to AI tools. The build makes them from the same data as the pages. Others link to them, so keep their addresses and field names.
 
 ---
 
-## 🛠 Tech Stack
+## Help out
 
-- **React 18** — Component-based UI
-- **Vite 6** — Fast build tool and dev server
-- **Tailwind CSS 4** — Utility-first styling with custom design system
-- **React Router 6** — Client-side routing
-- **Recharts** — Data visualization
-- **Lucide React** — Icon system
-- **Cheerio & XLSX** — Data scraping and conversion
+- **Fix or add a contact detail:** open the seat's page and choose "Suggest a change". It fills in a GitHub issue for you to check and post. The [missing details](https://delacrixmorgan.github.io/whoadunit.github.io/help/) page shows what we need most.
+- **Work on the code or design:** open an issue or a pull request. Read [`PRODUCT.md`](PRODUCT.md) for who the site is for and [`DESIGN.md`](DESIGN.md) for how it should look.
 
 ---
 
-## 🚀 Getting Started
+## Run it on your computer
 
-### Prerequisites
-
-- **Node.js** 18+ (with npm)
-
-### Installation
+You need [Node.js](https://nodejs.org/) 20.11 or newer.
 
 ```bash
-# Clone the repository
-git clone https://github.com/delacrixmorgan/whoadunit-www.git
-cd whoadunit-www
-
-# Install dependencies
+git clone https://github.com/delacrixmorgan/whoadunit.github.io.git
+cd whoadunit.github.io
 npm install
-```
-
-### Development
-
-```bash
-# Start the development server (default: http://localhost:5173)
 npm run dev
 ```
 
-### Build & Preview
+Then open http://localhost:5173/whoadunit.github.io/.
 
-```bash
-# Build for production
-npm run build
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site and updates it as you edit |
+| `npm run build` | Writes the finished site to `dist/`, with one HTML file for each page |
+| `npm run check` | Checks the finished site for missing pages, broken links, wrong addresses, incomplete downloads and missing Malay or English text. Run it after a build |
+| `npm run preview` | Shows the finished site the way GitHub Pages will |
+| `npm run data:convert` | Turns the newest spreadsheet into the site's data |
 
-# Preview the production build
-npm run preview
+Pushing to `main` puts the site live, unless the check finds a problem.
+
+---
+
+## Where things are
+
+```
+index.html              The outer HTML every page shares
+prerender.js            Makes the pages, downloads, sitemap, robots.txt and 404.html
+check.js                Checks the finished site before it goes live
+src/
+  main.jsx              Makes each page's buttons work in the browser
+  data/                 Seats and change log. Made by data:convert, so don't edit by hand
+  site/
+    config.js           The site's address and languages
+    pages.js            Every page
+    downloads.js        The CSV and JSON files, and llms.txt
+    structuredData.js   Describes each page to search engines
+    text/               The words on the site: en.js in English, ms.js in Malay
+    language.jsx        Gives each page its words, and keeps links in the same language
+    site.css            The look
+    oldLinks.js         Sends links from the previous site to the right page
+    *.jsx               The pages and their parts
+data/
+  xlsx/                 The spreadsheets the data comes from
+  scripts/              The import, and older scripts kept for reference
+  md/, mw/              Notes and Wikipedia sources from the 2022 data
+design/                 The prototype and screenshots the site was built from
 ```
 
----
+### Common changes
 
-## 📁 Project Structure
+- **Correct or update the data:** see [`data/scripts/README.md`](data/scripts/README.md).
+- **Change the wording:** edit both `text/en.js` and `text/ms.js`. Page titles and descriptions are there too, under `pages`. The check stops the deploy if one file has something the other doesn't.
+- **Add a page:** add it to `pages.js`, with its title in both languages, then choose what it shows in `Page.jsx`. The sitemap follows the same list. Add its address to `check.js` too, or the check will stop the deploy.
+- **Check buttons, tickets and pop-ups together:** run `npm run dev` and open `/whoadunit.github.io/pieces/`. It isn't part of the finished site.
+- **Move the site to another address:** change `SITE_URL` in `config.js`.
 
-```
-whoadunit-www/
-├── src/
-│   ├── components/     # Reusable UI components (RepCard, ContactCard, etc.)
-│   ├── pages/          # Route pages (HomePage, FindPage, RepresentativePage, etc.)
-│   ├── hooks/          # Custom React hooks (useRepresentatives, usePageMeta)
-│   ├── i18n/           # Internationalization (English & Bahasa Malaysia)
-│   ├── lib/            # Utilities (search, email templates)
-│   └── styles/         # Global CSS and Tailwind config
-├── data/
-│   ├── md/             # Documentation and data notes
-│   ├── mw/             # MediaWiki source files
-│   ├── scripts/        # Data processing scripts
-│   └── xlsx/           # Excel source files
-├── public/
-│   └── data/           # JSON files served to the app
-└── DESIGN.md           # Design system documentation
-```
+Built with [React](https://react.dev/) and [Vite](https://vite.dev/).
 
 ---
 
-## 📊 Data Pipeline
+## Sources and licence
 
-The project includes several scripts to maintain and update representative data:
+Names, parties and election dates come from Wikipedia. Contact details come from state government and assembly websites, public directories such as MyMP, MyPoV and Wikidata, and representatives' own pages. Each seat's page links to its sources where we have them.
 
-```bash
-# Convert Excel (.xlsx) to JSON
-npm run data:convert
-
-# Split JSON by election year
-npm run data:split
-
-# Generate data manifest
-npm run data:manifest
-
-# Crawl MyMP.org for updated data
-npm run data:crawl-mymp
-
-# Generate sitemap.xml
-npm run data:sitemap
-```
-
-### Data Flow
-
-1. **Source** — Wikipedia articles and MyMP.org
-2. **Intermediate** — `.mw` (MediaWiki) and `.xlsx` files in `data/`
-3. **Scripts** — Node.js scripts process and transform data
-4. **Output** — JSON files in `public/data/` served to the React app
-
-See [`data/scripts/README.md`](data/scripts/README.md) for detailed documentation.
-
----
-
-## 🤝 Contributing
-
-This site is built by volunteers, for citizens. We'd love your help.
-
-**Ways to contribute:**
-
-- **📋 Data Quality** — Noticed a missing phone number or outdated email? Help us fill the gaps and verify accuracy. Every representative profile you improve helps someone reach their elected official.
-
-- **🌏 Translations** — Our Bahasa Malaysia translations can always be clearer, more natural, or more inclusive. If you speak both languages, your voice matters.
-
-- **💻 Code** — Fix bugs, add features, improve performance or accessibility. Check out open issues or propose something new.
-
-- **🎨 Design** — Found something confusing or hard to use? Have ideas for making the site more delightful? Suggest UI/UX improvements—just make sure they align with our design system (see below).
-
-**Want to help?** Open an issue, submit a pull request, or check out [`PRODUCT.md`](PRODUCT.md) to understand the product vision first.
-
----
-
-## 🎯 Accessibility
-
-Whoadunit is designed to be **radically accessible**:
-
-- **WCAG AA minimum** — Sufficient color contrast, keyboard navigation, screen reader support
-- **Classroom projectors** — Works at large display resolutions (1280px+), readable from 3+ meters away
-- **Old phones** — Mobile-first layout, works on five-year-old Android phones on slow connections
-- **Reduced motion** — Respects `prefers-reduced-motion` for users sensitive to animation
-- **Bilingual from the start** — English and Bahasa Malaysia aren't bolted on; they're part of the design system
-
-If you notice an accessibility issue, please report it. This site is meant to serve everyone.
-
----
-
-## 🎨 Design System
-
-Before making visual changes, review [`DESIGN.md`](DESIGN.md) for the full design system. Quick reference:
-
-- **Four-colour system** — Rose (discovery), Leaf (knowledge/MP), Violet (state/ADUN), Gold (action)
-- **Typography** — Plus Jakarta Sans only. 800-weight headlines, 400-weight body. No serifs, no italics.
-- **Shadows** — Hard shadows only (`box-shadow: 0 4px 0 [colour]`), no diffuse ambient shadows
-- **Motion** — Scroll-driven reveals, orchestrated entrances. Animate with `opacity` + `transform` only, never layout properties
-- **Components** — Rep cards, stat blocks, explainer panels, rainbow chips, decorative blobs
-
-The design system isn't optional—it's how we maintain a coherent, accessible, and delightful experience across the entire site.
-
----
-
-## 📄 License
-
-This project is licensed under the **GNU General Public License v3.0**.
-
-See [`LICENSE.md`](LICENSE.md) for the full text.
-
----
-
-## 🙏 Acknowledgments
-
-- **Data Sources** — Wikipedia contributors, MyMP.org
-- **Volunteers** — Everyone who helps maintain this project
-- **Users** — Malaysian citizens learning about their representatives
-
----
-
-**Built with ❤️ for Malaysian democracy.**
+The code and data are free to reuse under the [GNU General Public License v3.0](LICENSE.md).

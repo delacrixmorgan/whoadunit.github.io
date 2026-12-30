@@ -1,0 +1,7 @@
+{ const G = W.G, {esc} = W; let f = '', st = '';
+const list = () => { const l = G.need(st).filter(s => W.gapsOf(s).includes(f)); return l.length ? `<h2>Whose ${G.F[f][2]} do you know?</h2>${G.split(l, (x, k, t) => `<section class="grp ${k === 'mp' ? 'mp-c' : ''}"><p class="g-k">${t}</p><ul>${x.map(s => `<li><button class="pk" data-suggest="${s.id}" data-field="${f}"><b>${esc(s.s)}</b><span>${esc(s.n)}</span></button></li>`).join('')}</ul></section>`)}` : `<h2>We have every ${G.F[f][2]} in ${esc(st)}.</h2><p>Pick another kind above.</p>`; };
+W.gaps = n => { const all = G.all(n), c = k => all.filter(s => !s[k]).length; if (st !== n || !f) { st = n; f = Object.keys(G.F).sort((a, b) => c(b) - c(a))[0]; }
+  return G.head(n, 'Pick the kind of detail you know, then the seat it belongs to.')
+    + `<div class="pick" role="group" aria-label="Kind of detail">${Object.keys(G.F).map(k => `<button data-know="${k}" aria-pressed="${k === f}"><b>${c(k)}</b><strong>${c(k) === 1 ? G.F[k][2] : G.F[k][1]}</strong><small>We have ${all.length - c(k)} of ${all.length}</small><u><i style="width:${(all.length - c(k)) / all.length * 100}%"></i></u></button>`).join('')}</div><section class="know" id="know" aria-live="polite">${list()}</section>`; };
+document.addEventListener('click', e => { const b = e.target.closest('[data-know]'); if (!b) return; f = b.dataset.know; document.querySelectorAll('[data-know]').forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('know').innerHTML = list(); });
+}

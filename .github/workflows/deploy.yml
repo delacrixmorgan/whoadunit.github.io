@@ -28,8 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          BASE_URL: /whoadunit.github.io/
+      - run: npm run check
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
