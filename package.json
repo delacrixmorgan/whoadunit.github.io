@@ -9,8 +9,7 @@
     "build": "vite build",
     "check": "node check.js",
     "preview": "vite preview",
-    "data:convert": "node data/scripts/convert-xlsx-to-json.cjs",
-    "data:crawl-mymp": "node data/scripts/crawl-mymp.cjs"
+    "data:convert": "node data/scripts/convert-xlsx-to-json.cjs"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

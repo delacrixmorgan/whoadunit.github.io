@@ -1,6 +1,6 @@
 # Data Scripts
 
-`npm run data:convert` turns the spreadsheet into the site's data. The other scripts here built the 2022 spreadsheet and are kept for reference.
+`npm run data:convert` turns the spreadsheet into the site's data. It needs only the spreadsheets named after a month, such as `2027.01.xlsx`.
 
 ```
 data/xlsx/2027.01.xlsx          ← edit this
@@ -10,6 +10,8 @@ src/data/changes.json           ← what changed in each release
 ```
 
 Don't edit the two JSON files by hand: the next import overwrites them.
+
+The one exception is the `2027.01` list in `changes.json`. It is the first release, so there is no earlier spreadsheet to compare it with, and the import keeps its list as it is. Keep `changes.json` in git, since that list can't be made again. If you edit `2027.01.xlsx`, the seats update but that list doesn't.
 
 ---
 
@@ -63,16 +65,3 @@ The build also turns this file into the public downloads, in [`src/site/download
 | `new` | Someone different holds the seat |
 | `spelling` | The same person, with the name corrected |
 | `contact` | For one state, how many phone numbers, emails and office addresses were filled in, and for how many seats |
-
----
-
-## Older scripts
-
-These made and filled in `representative_2022.xlsx`, which the first release is compared with.
-
-| Script | What it does |
-|---|---|
-| `create-base-xlsx.cjs`, `generate-base-xlsx.cjs` | Make `representative_base.xlsx` |
-| `mw-to-xlsx.cjs` | Turns a Wikipedia results page into a spreadsheet. See [`mw-to-xlsx.md`](./mw-to-xlsx.md). |
-| `crawl-mymp.cjs` | Collects MP contact details from `mymp.org.my`. See [`crawl-mymp.md`](./crawl-mymp.md). |
-| `parse-wip-pahang.cjs`, `update_gender.py` | One-off fixes |

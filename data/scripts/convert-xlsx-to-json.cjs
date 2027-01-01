@@ -7,8 +7,8 @@
  * Run with: npm run data:convert
  *
  * Releases are the files named YYYY.MM.xlsx in data/xlsx/. Each is compared with
- * the one before it, and the first with representative_2022.xlsx, so running this
- * again always gives the same result. Nothing is written if any check fails.
+ * the one before it. The first has nothing to be compared with, so it keeps the
+ * changes already in changes.json. Nothing is written if any check fails.
  */
 
 'use strict';
@@ -19,7 +19,7 @@ const path = require('path');
 
 const XLSX_DIR = path.join(__dirname, '../xlsx');
 const OUT_DIR = path.join(__dirname, '../../src/data');
-const FIRST_BASELINE = 'representative_2022.xlsx';
+const CHANGES_FILE = path.join(OUT_DIR, 'changes.json');
 const TOTALS = { mp: 222, adun: 600 };
 
 const STATE_PREFIX = {
@@ -158,18 +158,6 @@ function readRelease(file) {
   return { seats, withheld };
 }
 
-/** The 2022 spreadsheet has separate MP and ADUN sheets. Only what the change log compares is read. */
-function readFirstBaseline() {
-  const wb = XLSX.readFile(path.join(XLSX_DIR, FIRST_BASELINE));
-  return ['MP', 'ADUN'].flatMap(name => XLSX.utils.sheet_to_json(wb.Sheets[name], { defval: '' })).map(row => ({
-    code: seatCode(shortState(row.state), text(row.federalSeatCode), text(row.stateSeatCode)),
-    name: text(row.name) || null,
-    phone: phones(row.phoneNumber),
-    email: list(row.email),
-    address: text(row.address) || null,
-  }));
-}
-
 function stop(file, problems) {
   console.error(`\nStopped: ${file} has ${problems.length} problem(s). Nothing was written.\n`);
   problems.forEach(p => console.error(`  - ${p}`));
@@ -254,16 +242,22 @@ if (misnamed.length) {
 const files = spreadsheets.filter(isRelease).sort();
 if (!files.length) stop('data/xlsx', ['No spreadsheet named like 2027.01.xlsx']);
 
-let before = readFirstBaseline();
+/** The changes already listed for a release, for the first one, which has nothing before it. */
+function savedChanges(release) {
+  if (!fs.existsSync(CHANGES_FILE)) return [];
+  return JSON.parse(fs.readFileSync(CHANGES_FILE, 'utf8')).find(r => r.release === release)?.changes ?? [];
+}
+
 let latest;
 const releases = [];
 for (const file of files) {
+  const before = latest;
   latest = readRelease(file);
   const release = file.replace('.xlsx', '');
   // When the data was last worked on: the newest "Last checked" date in the file
   const date = latest.seats.map(s => s.lastChecked).filter(Boolean).sort().at(-1) ?? `${release.replace('.', '-')}-01`;
-  releases.unshift({ release, date, changes: compare(before, latest.seats) });
-  before = latest.seats;
+  const changes = before ? compare(before.seats, latest.seats) : savedChanges(release);
+  releases.unshift({ release, date, changes });
 }
 
 // One record per line, so git shows which seats changed
@@ -271,7 +265,7 @@ const lines = records => `[\n${records.map(r => JSON.stringify(r)).join(',\n')}\
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(path.join(OUT_DIR, 'seats.json'), `${lines(latest.seats)}\n`);
 fs.writeFileSync(
-  path.join(OUT_DIR, 'changes.json'),
+  CHANGES_FILE,
   `[\n${releases.map(r => `{"release":"${r.release}","date":"${r.date}","changes":${lines(r.changes)}}`).join(',\n')}\n]\n`,
 );
 

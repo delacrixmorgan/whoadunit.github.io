@@ -87,8 +87,7 @@ src/
     *.jsx               The pages and their parts
 data/
   xlsx/                 The spreadsheets the data comes from
-  scripts/              The import, and older scripts kept for reference
-  md/, mw/              Notes and Wikipedia sources from the 2022 data
+  scripts/              The import, and how to update the data
 design/                 The prototype and screenshots the site was built from
 ```
 
