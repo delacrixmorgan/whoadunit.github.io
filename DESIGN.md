@@ -144,7 +144,7 @@ Artwork, then details, then a stub with the buttons behind a dashed line, with a
 The first contact button is solid and the rest are outlined. If we don't have a phone number or an email, leave that button out. If we have neither, show "Add contact". A vacant seat gets the beige ticket with "This seat is empty" and only Share.
 
 ### Tile artwork
-Drawn from the seat's code and mirrored four ways, in green or violet with gold and paper. The same code always gives the same pattern, so it stays when someone new is elected.
+Drawn from the seat's code and mirrored four ways, in green or violet with gold and paper. The same code always gives the same pattern, so it stays when someone new is elected. A shape never takes the colour of what it sits on, and the light shade and paper never sit on each other, so every pattern is easy to see.
 
 ### Logo
 A tile with two green petals for MPs and two violet ones for ADUNs, on gold, beside the name in Gabarito 800. The corners are paper when the tile sits on rose, as in the header and the share image, and rose everywhere else, as in the browser and phone icons. It never changes, unlike the tiles on tickets.

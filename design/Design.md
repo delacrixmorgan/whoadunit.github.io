@@ -120,7 +120,7 @@ The main piece of the design. From left to right: artwork, details, then a stub 
 
 ### Tile artwork
 
-Each seat has its own pattern, so there are no photos. One quarter is drawn from the seat code, then mirrored four ways. The same code always gives the same pattern, even when someone new is elected. MPs use the greens with gold and paper, and ADUNs use the violets with gold and paper. The drawing code is the `tile` function in the prototype's `index.html`.
+Each seat has its own pattern, so there are no photos. One quarter is drawn from the seat code, then mirrored four ways. The same code always gives the same pattern, even when someone new is elected. MPs use the greens with gold and paper, and ADUNs use the violets with gold and paper. A shape never takes the colour of what it sits on, and the light shade and paper never sit on each other. The drawing code is the `tile` function in the prototype's `index.html`.
 
 ### Buttons
 

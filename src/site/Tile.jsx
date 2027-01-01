@@ -7,6 +7,10 @@ const COLOURS = {
   adun: { base: 'var(--violet)', shapes: ['var(--violet-dark)', 'var(--violet-light)', 'var(--gold)', 'var(--paper)'] },
 }
 
+// Places in the lists above. The light shade and paper are too alike to see one on the other.
+const PALE = [1, 3]
+const blends = (a, b) => a === b || (PALE.includes(a) && PALE.includes(b))
+
 const ONCE = ['1 1']
 const MIRRORED = ['1 1', '-1 1', '1 -1', '-1 -1']
 
@@ -29,25 +33,32 @@ function draw(code, colours) {
   const random = randomFrom(code)
   const between = (min, max) => min + random() * (max - min)
   const shapes = []
-  const add = (d, copies = MIRRORED) => shapes.push({ d, copies, fill: colours[Math.floor(random() * 4)] })
+  // `under` is the colours the shape sits on. If its own colour would be lost against
+  // them, it takes the next one that shows. With two or fewer, there always is one.
+  const add = (d, under = [], copies = MIRRORED) => {
+    let colour = Math.floor(random() * 4)
+    while (under.some((other) => blends(colour, other))) colour = (colour + 1) % 4
+    shapes.push({ d, copies, fill: colours[colour] })
+    return colour
+  }
 
-  add(circle(0, 0, between(30, 48)), ONCE)
-  add(circle(50, 50, between(12, 32)))
+  const middle = add(circle(0, 0, between(30, 48)), [], ONCE)
+  const corners = add(circle(50, 50, between(12, 32)))
 
   const near = between(14, 28)
   const far = between(30, 48)
-  add(`M0 0Q${far} ${near} 50 50Q${near} ${far} 0 0`)
+  const petals = add(`M0 0Q${far} ${near} 50 50Q${near} ${far} 0 0`, [middle, corners])
 
   if (random() > 0.5) {
-    add(`M50 0A${between(20, 32)} 22 0 0 0 50 ${between(26, 34)}Z`)
-    add(`M0 50A22 ${between(20, 32)} 0 0 1 ${between(26, 34)} 50Z`)
+    add(`M50 0A${between(20, 32)} 22 0 0 0 50 ${between(26, 34)}Z`, [middle])
+    add(`M0 50A22 ${between(20, 32)} 0 0 1 ${between(26, 34)} 50Z`, [middle])
   } else {
-    add(`M50 6L${between(28, 38)} 28 50 40Z`)
-    add(`M6 50L28 ${between(28, 38)} 40 50Z`)
+    add(`M50 6L${between(28, 38)} 28 50 40Z`, [middle])
+    add(`M6 50L28 ${between(28, 38)} 40 50Z`, [middle])
   }
 
-  add(circle(0, 0, between(8, 20)), ONCE)
-  add(circle(between(22, 30), between(22, 30), between(3, 7)))
+  add(circle(0, 0, between(8, 20)), [middle, petals], ONCE)
+  add(circle(between(22, 30), between(22, 30), between(3, 7)), [petals])
   return shapes
 }
 
