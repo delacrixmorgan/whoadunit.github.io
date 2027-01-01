@@ -69,11 +69,39 @@ const sendOldLinksOn = `<script>
 </script>
     `
 
+// Changing language blends this page into the next. The style turns that on for every
+// link, so the script turns it off when the next page is in the same language. The style
+// has to be in the page itself: from site.css, it comes too late and nothing blends.
+const blendLanguages = `<style>
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+</style>
+    <script>
+addEventListener('pageswap', function (event) {
+  if (!event.viewTransition) return
+  var malay = location.origin + ${JSON.stringify(`${BASE}ms/`)}
+  var next = event.activation.entry.url
+  if (next.startsWith(malay) === location.href.startsWith(malay)) event.viewTransition.skipTransition()
+})
+</script>
+    `
+
+// Runs before the page is drawn. Marks a page opened by changing language, so its
+// tickets are there from the start and don't print again. See .new-language in site.css.
+const markNewLanguage = `<script>
+(function (from) {
+  var site = location.origin + ${JSON.stringify(BASE)}
+  var visit = performance.getEntriesByType('navigation')[0]
+  if (!visit || visit.type !== 'navigate' || !from.startsWith(site)) return
+  if (from.startsWith(site + 'ms/') !== location.href.startsWith(site + 'ms/')) document.documentElement.classList.add('new-language')
+})(document.referrer)
+</script>
+    `
+
 const fill = (template, page, head) =>
   // Functions, so a "$" in the content isn't treated as a replacement pattern
   template
     .replace('<html lang="en">', () => `<html lang="${page.lang}">`)
-    .replace('<!--head-->', () => head)
+    .replace('<!--head-->', () => blendLanguages + markNewLanguage + head)
     .replace('<!--page-->', () => renderToString(<Page page={page} />))
     .replace('<!--data-->', () => pageData(page))
 

@@ -18,7 +18,30 @@ export const HIDE_WHILE_RETURNING = `try{if(localStorage.getItem('${SAVED_KEY}')
 // that takes too long, the built-in one is shown in the meantime. See .picking in site.css.
 export const HIDE_EXAMPLE = `(function(c){c.add('picking');setTimeout(function(){c.remove('picking')},4000)})(document.documentElement.classList)`
 
-export const doneReturning = () => document.documentElement.classList.remove('returning', 'picking')
+export const doneReturning = () => document.documentElement.classList.remove('returning', 'picking', 'new-language')
+
+// Who the homepage is showing, handed to the homepage in the other language when the
+// visitor changes to it. Kept for this tab only, and used once.
+const SHOWN_KEY = 'whoadunit-shown'
+
+export function handOver(lang, shown) {
+  try {
+    sessionStorage.setItem(SHOWN_KEY, JSON.stringify({ lang, shown }))
+  } catch {
+    // Then the other homepage starts afresh
+  }
+}
+
+/** What was handed to the homepage in this language, or null. */
+export function takeHandedOver(lang) {
+  try {
+    const handed = JSON.parse(sessionStorage.getItem(SHOWN_KEY))
+    sessionStorage.removeItem(SHOWN_KEY)
+    return handed?.lang === lang ? handed.shown : null
+  } catch {
+    return null
+  }
+}
 
 /** Saves a seat code, or forgets it if given null. False if the browser blocks saving. */
 export function writeSaved(code) {

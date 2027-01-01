@@ -522,6 +522,11 @@ html:not(.returning) .room[aria-current] { background: var(--ink); color: #fff; 
 .tickets > :not(.ticket) { animation: appear 0.3s ease 0.5s backwards; }
 @keyframes appear { from { opacity: 0; } }
 
+/* Set by render.jsx when the visitor has just changed language: they've seen these print */
+.new-language :is(.tickets > *, .ticket, .ticket .tile g) { animation: none; }
+/* One language blending into the other. Turned on in render.jsx. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.4s; }
+
 .ticket.mp { background: var(--leaf-light); }
 .ticket.adun { background: var(--violet-light); }
 .ticket.empty { background: var(--empty); }

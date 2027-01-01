@@ -2,6 +2,7 @@ import { LANGUAGES, href as link, inLanguage } from './config.js'
 import { useLanguage } from './language.jsx'
 import Logo from './Logo.jsx'
 import { PopupsProvider } from './Popups.jsx'
+import { handOver } from './saved.js'
 
 // The header, footer and pop-ups around every page
 export default function Layout({ children }) {
@@ -38,10 +39,16 @@ export default function Layout({ children }) {
 
 /** Links to this same page in the other language. */
 function OtherLanguage() {
-  const { lang, path } = useLanguage()
+  const { lang, path, shown } = useLanguage()
   const other = Object.keys(LANGUAGES).find((each) => each !== lang)
   return (
-    <a className="other-language" href={link(inLanguage(other, path))} lang={other} hrefLang={other}>
+    <a
+      className="other-language"
+      href={link(inLanguage(other, path))}
+      lang={other}
+      hrefLang={other}
+      onClick={() => shown.current && handOver(other, shown.current)}
+    >
       {LANGUAGES[other].name}
     </a>
   )

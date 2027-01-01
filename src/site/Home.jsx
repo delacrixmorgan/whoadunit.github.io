@@ -3,7 +3,7 @@ import FloorPlan from './FloorPlan.jsx'
 import { Gaps } from './HelpOut.jsx'
 import { useLanguage } from './language.jsx'
 import { usePopups } from './Popups.jsx'
-import { HIDE_EXAMPLE, HIDE_WHILE_RETURNING, doneReturning, readSaved, writeSaved } from './saved.js'
+import { HIDE_EXAMPLE, HIDE_WHILE_RETURNING, doneReturning, readSaved, takeHandedOver, writeSaved } from './saved.js'
 import Search from './Search.jsx'
 import { loadSeats } from './seats.js'
 import Ticket from './Ticket.jsx'
@@ -13,22 +13,35 @@ import WhoToCall from './WhoToCall.jsx'
 const codeOf = ({ mp, adun }) => (adun ?? mp).code
 
 export default function Home({ page }) {
-  const { text } = useLanguage()
+  const { lang, text, shown } = useLanguage()
   const words = text.home
   const { say } = usePopups()
   const [example, setExample] = useState(page.example) // Shown until they choose someone
   const [area, setArea] = useState(example)
   const [saved, setSaved] = useState(null) // The visitor's own area
   const [returning, setReturning] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [handedOver, setHandedOver] = useState(false)
   const [typed, setTyped] = useState('')
   const tickets = useRef()
   const latest = useRef(0)
 
   useEffect(() => {
+    const before = takeHandedOver(lang)
+    if (before) {
+      setExample(before.area)
+      setArea(before.area)
+      setSaved(before.saved)
+      setReturning(before.returning)
+      setReady(true)
+      setHandedOver(true)
+      return
+    }
     const code = readSaved()
     const request = ++latest.current
     loadSeats()
       .then((seats) => {
+        setReady(true)
         const mine = code && seats.area(code)
         if (mine) {
           setSaved(mine)
@@ -43,6 +56,18 @@ export default function Home({ page }) {
       }, () => code && say(words.savedFailed)) // Without one, the built-in example stays
       .finally(doneReturning)
   }, [])
+
+  // Once the same people are drawn, show them as they were: already printed
+  useEffect(() => {
+    if (!handedOver) return
+    doneReturning()
+    for (const animation of tickets.current.getAnimations({ subtree: true })) animation.finish()
+  }, [handedOver])
+
+  // For the link to the other language. Nothing until we know whose seats to show.
+  useEffect(() => {
+    shown.current = ready ? { area, saved, returning } : null
+  })
 
   const show = async (code) => {
     const request = ++latest.current
