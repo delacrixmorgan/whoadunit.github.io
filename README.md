@@ -43,7 +43,7 @@ There are also three files for reuse: `/data/representatives.csv`, `/data/repres
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org/) 20.11 or newer.
+You need [Node.js](https://nodejs.org/) 20.19 or newer (22.12 or newer if you are on version 22).
 
 ```bash
 git clone https://github.com/delacrixmorgan/whoadunit.github.io.git

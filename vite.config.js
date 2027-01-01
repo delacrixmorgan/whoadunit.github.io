@@ -10,4 +10,8 @@ export default defineConfig({
     prerender(),
   ],
   base: BASE,
+  build: {
+    // Keeps the layout working on older phones. Vite's own choice needs Safari 16.4.
+    target: ['es2020', 'chrome87', 'edge88', 'firefox78', 'safari14'],
+  },
 })
