@@ -1,0 +1,11 @@
+/* All states: shared by the three proposals */
+#view:has(.pl-top){padding-top:4px}
+.pl-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-bottom:18px}.pl-top h1{font-size:clamp(34px,3.8vw,50px);margin-right:auto}
+.lg{display:flex;flex-wrap:wrap;gap:8px}.lg>span{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 16px;border-radius:12px;background:var(--leaf-l);font-weight:700}.lg .a{background:var(--violet-l)}.lg .v{background:#efe9e2}
+.fr{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start}.fr i{width:10px;height:12px;border-radius:2px;background:var(--violet)}.fr i.m{width:12px;height:18px;border-radius:3px;background:var(--leaf)}.fr i.v{background:none;box-shadow:inset 0 0 0 2px #6d665f}
+.map{display:grid;gap:6px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.rm{color:var(--ink);text-decoration:none;border-radius:12px;overflow:hidden;position:relative;display:flex;flex-direction:column;text-align:left}
+.rm b{font:700 17px/1.1 Gabarito,sans-serif}.num{font:800 24px/1 Gabarito,sans-serif}
+.yours{font:700 13px/1 Figtree,sans-serif;background:var(--gold);border-radius:6px;padding:4px 7px;white-space:nowrap}
+.st-top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-bottom:20px}.st-top h1{font-size:clamp(36px,4.4vw,58px);margin-right:auto}
+.nm{display:block;text-decoration:none;padding:7px 12px;border-radius:9px;line-height:1.25}.nm b{display:block;font-size:16px;overflow-wrap:anywhere}.nm span{font-size:14.5px;color:var(--soft)}.nm:hover b{text-decoration:underline;text-underline-offset:3px}.nm.gone b{font-weight:600;font-style:italic}

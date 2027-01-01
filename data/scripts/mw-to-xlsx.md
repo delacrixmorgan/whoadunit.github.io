@@ -133,9 +133,4 @@ The output spreadsheet contains the same columns as `representative_base.xlsx`:
    - Gender guesses
    - Any names that parsed incorrectly
    - Fill in `address`, `email`, `phoneNumber`, `facebook`, `twitter/𝕏` as available
-4. Convert to JSON:
-   ```bash
-   npm run data:convert
-   ```
-5. Update `public/data/representatives-manifest.json` to include the new year.
-6. Commit both the XLSX and the generated JSON.
+4. Copy what you need into the newest spreadsheet, then import it. See [`README.md`](./README.md).

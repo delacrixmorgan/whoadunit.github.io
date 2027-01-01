@@ -1,137 +1,78 @@
 # Data Scripts
 
-Three scripts manage the representative data pipeline:
+`npm run data:convert` turns the spreadsheet into the site's data. The other scripts here built the 2022 spreadsheet and are kept for reference.
 
 ```
-data/xlsx/representative_base.xlsx   ← single source of truth (2 sheets: MP + ADUN)
-        ↑ written by mw-to-xlsx.cjs
-        ↓ read by convert-xlsx-to-json.cjs
-public/data/representatives.json     ← consumed by the web app
+data/xlsx/2027.01.xlsx          ← edit this
+        ↓ npm run data:convert
+src/data/seats.json             ← all 822 seats
+src/data/changes.json           ← what changed in each release
 ```
+
+Don't edit the two JSON files by hand: the next import overwrites them.
 
 ---
 
-## Scripts
+## Updating the data
 
-### 1. `create-base-xlsx.cjs` — generate the blank template
+- **To correct a mistake:** edit the newest spreadsheet and run `npm run data:convert`.
+- **To publish a new release:** copy the newest spreadsheet, name it after the month (`2027.02.xlsx`), edit the copy and run `npm run data:convert`. Keep the older files: the change log is made by comparing each release with the one before it.
 
-Creates (or regenerates) `data/xlsx/representative_base.xlsx` with two empty sheets.
+Then read what the command prints:
 
-```bash
-node data/scripts/create-base-xlsx.cjs
-```
+- **Spellings corrected.** The script decides whether a changed name is the same person or someone new by how alike the names are. Check each pair it lists.
+- **Mobile numbers left out.** A mobile number is published only if `Contact source` has a link for `Phone`. To publish one, confirm it is a public office number, then add the link.
 
-Only needed once (or to reset the template).
-
----
-
-### 2. `mw-to-xlsx.cjs` — import MediaWiki election results
-
-Parses a `data/mw/results_YEAR.mw` file and writes a per-year XLSX:
-
-```bash
-node data/scripts/mw-to-xlsx.cjs 2022   # → data/xlsx/representative_2022.xlsx  (MP rows)
-node data/scripts/mw-to-xlsx.cjs 2023   # → data/xlsx/representative_2023.xlsx  (ADUN rows)
-```
-
-The per-year files are intermediate artefacts. Manually review them, then copy the rows into the appropriate sheet of `representative_base.xlsx`.
+The import stops, and writes nothing, if a seat is duplicated, the totals aren't 222 MPs and 600 ADUNs, or a code, date or source can't be read.
 
 ---
 
-### 3. `convert-xlsx-to-json.cjs` — convert to JSON
+## Spreadsheet columns
 
-Reads `data/xlsx/representative_base.xlsx` and writes the final JSON:
+One sheet, `Representatives`, with one row per seat. Separate several values with `;`.
 
-```bash
-node data/scripts/convert-xlsx-to-json.cjs
-# or
-npm run data:convert
-```
-
-Output: `public/data/representatives.json`
-
----
-
-### 4. `crawl-mymp.cjs` — scrape MP contact details
-
-Crawls every MP profile on `mymp.org.my`, extracts contact info (website, Facebook, Twitter, Instagram, phone, email, address), and writes the enriched `MP` sheet to a separate xlsx so the original stays untouched.
-
-```bash
-node data/scripts/crawl-mymp.cjs
-# or
-npm run data:crawl-mymp
-```
-
-Output: `data/xlsx/representative_2022_with_contacts.xlsx`. See [`crawl-mymp.md`](./crawl-mymp.md) for full details.
-
----
-
-## `representative_base.xlsx` sheet layout
-
-Both sheets share the same column headers:
-
-| Column | Description |
+| Column | Notes |
 |---|---|
-| `electedYear` | Election year, e.g. `2022` or `2023` |
-| `state` | Malaysian state name |
-| `federalSeatCode` | Parliament constituency code (e.g. `P.001`) |
-| `federalSeatName` | Parliament constituency name |
-| `stateSeatCode` | State constituency code (e.g. `N.01`); blank for Federal Territory MPs |
-| `stateSeatName` | State constituency name; blank for Federal Territory MPs |
-| `pollingDistricts` | Semicolon-separated list of polling districts |
-| `name` | Representative's full name |
-| `party` | Political party abbreviation |
-| `gender` | `male` / `female` (normalised to `M` / `F` on export) |
-| `address` | Office or constituency address |
-| `email` | Semicolon-separated email addresses |
-| `phoneNumber` | Semicolon-separated phone numbers |
-| `facebook` | Semicolon-separated Facebook handles or URLs |
-| `twitter/𝕏` | Semicolon-separated Twitter/X handles |
-
-**Sheet "MP"** — one row per federal (Parliament) seat winner.  
-**Sheet "ADUN"** — one row per state assembly seat winner.
-
-The `type` column is gone — it is implied by the sheet name.
+| `Seat ID` | State, federal code and state code, such as `JHR-P161-N13`. Must agree with the other columns. |
+| `State`, `Level`, `Federal code`, `State code`, `Seat` | `Level` is `MP` or `ADUN`. `State code` is blank for MPs. |
+| `Name`, `Party`, `Gender`, `Elected on` | Leave all four blank for a vacant seat. Keep the row. |
+| `Phone`, `Email`, `Office address`, `Facebook`, `X / Twitter`, `Instagram`, `Website` | Leave blank if unknown. |
+| `Last checked` | The date someone last checked the row |
+| `Contact source` | `Phone, Email: https://… (note); Facebook: https://…` or `Facebook: copied from row SBH-P188, same person` |
+| `Polling districts` | Published for ADUN seats only, since an MP's areas are the same ones combined |
+| `Needs update` | Not imported |
 
 ---
 
-## Output JSON structure
+## What comes out
 
-`representatives.json` is an array of federal-seat objects:
+**`seats.json`** is a list with one object per seat.
 
-```json
-[
-  {
-    "federalSeatCode": "P001",
-    "federalSeatName": "Padang Besar",
-    "state": "Perlis",
-    "mp": { "electedYear": 2022, "name": "...", "party": "...", ... },
-    "aduns": [
-      { "electedYear": 2023, "stateSeatCode": "N01", "name": "...", ... }
-    ]
-  }
-]
-```
+- `code` is permanent and is used in the page address: `P161` for an MP seat, `JHR-N13` for an ADUN seat.
+- `name` is `null` when the seat is vacant.
+- `federalCode` links an ADUN seat to its MP seat.
+- `areas` is the polling districts.
 
-See [`data/md/DATA_SCHEMA.md`](../md/DATA_SCHEMA.md) for the full field reference.
+The build also turns this file into the public downloads, in [`src/site/downloads.js`](../../src/site/downloads.js). `gender` is left out of them, as it was guessed from names.
 
----
+**`changes.json`** is a list of releases, newest first. Each has a `date`, which is the newest `Last checked` date in that spreadsheet, and a list of `changes`:
 
-## Field transformations (`convert-xlsx-to-json.cjs`)
-
-| Transformation | Input | Output |
-|---|---|---|
-| `normalizeCode` — strips the dot | `P.001`, `N.01` | `P001`, `N01` |
-| `normalizeGender` — maps to single letter | `male`, `Female` | `M`, `F` |
-| `splitList` — splits semicolons into arrays | `Dist1;Dist2` | `["Dist1","Dist2"]` |
+| `type` | Meaning |
+|---|---|
+| `vacant` | The seat had someone and is now empty |
+| `new` | Someone different holds the seat |
+| `spelling` | The same person, with the name corrected |
+| `contact` | For one state, how many phone numbers, emails and office addresses were filled in, and for how many seats |
 
 ---
 
-## Adding a new election year
+## Older scripts
 
-1. Place the MediaWiki file at `data/mw/results_YEAR.mw`.
-2. Run the importer: `node data/scripts/mw-to-xlsx.cjs YEAR`
-3. Review `data/xlsx/representative_YEAR.xlsx`.
-4. Copy the rows into the correct sheet of `data/xlsx/representative_base.xlsx`.
-5. Run `npm run data:convert` to regenerate `public/data/representatives.json`.
-6. Commit the updated `representative_base.xlsx` and `representatives.json`.
+These made and filled in `representative_2022.xlsx`, which the first release is compared with.
+
+| Script | What it does |
+|---|---|
+| `create-base-xlsx.cjs`, `generate-base-xlsx.cjs` | Make `representative_base.xlsx` |
+| `mw-to-xlsx.cjs` | Turns a Wikipedia results page into a spreadsheet. See [`mw-to-xlsx.md`](./mw-to-xlsx.md). |
+| `crawl-mymp.cjs` | Collects MP contact details from `mymp.org.my`. See [`crawl-mymp.md`](./crawl-mymp.md). |
+| `parse-wip-pahang.cjs`, `update_gender.py` | One-off fixes |

@@ -1,10 +1,6 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './styles/index.css'
-import App from './App.jsx'
+import { hydrateRoot } from 'react-dom/client'
+import Page from './site/Page.jsx'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// Every page arrives complete from the build. This makes its buttons work.
+const page = JSON.parse(document.getElementById('page-data').textContent)
+hydrateRoot(document.getElementById('root'), <Page page={page} />)

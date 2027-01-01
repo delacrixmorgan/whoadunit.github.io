@@ -6,32 +6,40 @@ brand
 
 ## Users
 
-Malaysian citizens — young adults, students, first-time voters — who have heard of MPs and ADUNs but don't really know what they do or how to reach them. Also school teachers who use the site in civic education lessons (on a projector, with a class following along). The user is likely on a phone, mildly skeptical that this topic is relevant to them, and unlikely to read a wall of text.
+People in Malaysia who have a problem to raise, or want to know who represents them, and aren't sure who that is. Many have heard of MPs and ADUNs but couldn't say how they differ. Most are on a phone, some on an older one with a slow connection, and few will read a wall of text. Teachers also use the site in class, on a projector.
 
 ## Product Purpose
 
-Whoadunit demystifies Malaysian democracy. It helps citizens understand the difference between an MP and an ADUN, find their representative, and take a concrete action — writing an email, making a call, or showing up at an office. The site is built on open data sourced from Wikipedia and maintained by volunteers, and it invites users to contribute back. Success looks like someone who arrived clueless leaving with a name, a contact, and the confidence to use it.
+Whoadunit helps someone find their MP and ADUN from the name of their neighbourhood, and contact them. It also tells them when a council or agency is the better place to start.
+
+It covers all 822 seats: 222 MPs and 600 ADUNs. The data is open, shows its sources where it has them, and says plainly what is missing or hasn't been checked. Visitors can help fill the gaps.
+
+It works when someone arrives not knowing who represents them and leaves with a name and a way to reach them.
 
 ## Brand Personality
 
-Approachable, empowering, playful. The site explains democracy the way a knowledgeable, slightly cheeky friend would — not a civil servant, not a professor. It respects the user's intelligence while never assuming they already know the system.
+Helpful, plain-spoken, playful. It is like a good counter clerk: quick, friendly and on nobody's side. The fun is in the tickets, colour and artwork. The words stay simple.
+
+Every party is treated the same. Party is shown as plain text, with no party colours or logos, and there are no photos of representatives.
 
 ## Anti-references
 
-- Malaysian government portals: dense, hierarchical, impossible to navigate, designed for compliance not curiosity.
-- Wikipedia-style article dumps: walls of text, no visual rhythm, no sense of discovery.
-- Generic "civics education" clipart aesthetics: flag-heavy, stiff, condescending to anyone over 10.
-- Malaysiakini: dense news-column grid, competing headlines at every scale, cluttered navigation — the journalist's tool, not the curious citizen's entry point.
+- Malaysian government portals: dense, layered and hard to find your way around.
+- Wikipedia-style pages: long text with nothing to do at the end.
+- Civics-lesson clip art: flags, stiff poses, talking down to people.
+- News sites: crowded columns with headlines competing for attention.
 
 ## Design Principles
 
-1. **Show, don't lecture.** Every explanation is interactive, visual, or bite-sized. If it reads like a textbook paragraph, rewrite it as a chart, a step, or a callout.
-2. **Make it personal fast.** Democracy is abstract until it has a name and a face. The first thing the user does is find *their* representative — not learn a definition.
-3. **Teach through examples, not definitions.** Abstract roles become real through concrete situations. "If your drain is blocked, that's your ADUN. If GST changed your grocery bill, that's your MP." Every role explanation includes at least three real-life issue examples.
-4. **Action at the end of every path.** Learning is not the goal; doing something is. Every flow ends with a clear, copyable action: an email address, a phone number, a door to knock on.
-5. **Museum, not manual.** Information arrives in discrete, discoverable moments — cards, scroll-driven reveals, charts with personality — not as a document to read top-to-bottom. Each section reveals only after the previous is completed.
-6. **Radically accessible.** Works on a projector in a classroom, on a five-year-old Android phone on a slow connection, and for users who need screen readers or high contrast. Bilingual-ready (Bahasa Malaysia and English).
+1. **Start with "who is mine?"** Searching for your own representatives is the first thing on the site. Explaining the system comes later.
+2. **End with something to do.** Every seat page leads to a call, an email, an address to copy, or a way to add what's missing.
+3. **Say what we don't know.** Show missing details, empty seats and unchecked records clearly. Never leave a blank or "N/A".
+4. **Send people to the right desk.** If the council or an agency should hear about a problem first, say so.
+5. **Links last.** An address belongs to the seat, not the person, so it still works after an election.
+6. **Use plain words.** Short sentences, everyday language, and MP and ADUN explained where it matters.
 
 ## Accessibility & Inclusion
 
-WCAG AA minimum. Priority accommodations: works at large display resolutions (classroom projectors), mobile-first layout, reduced motion support, sufficient color contrast for varied lighting conditions. Bilingual labeling (BM/EN) considered from the start, not bolted on later.
+WCAG AA at minimum. Everything should work with a keyboard and a screen reader, on a small phone, on a classroom projector, and with reduced motion turned on. Every page should be readable before any script loads. Colour never carries meaning alone: MP and ADUN are always written out as well.
+
+The site is in English and Bahasa Malaysia. Every page has a Malay version under `/ms/`, with a link between the two in the header. Neither is a summary of the other: both say everything. Suggested changes are always sent in English, for the people who look after the data.

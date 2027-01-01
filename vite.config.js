@@ -1,13 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import prerender from './prerender.js'
+import { BASE } from './src/site/config.js'
 
 export default defineConfig({
+  appType: 'mpa', // Every page has its own file, so a wrong address isn't sent to the homepage
   plugins: [
     react(),
-    tailwindcss(),
+    prerender(),
   ],
-  // BASE_URL env var is set in the CI workflow for GitHub Pages subpath.
-  // For a custom domain at root, remove the env var (defaults to '/').
-  base: process.env.BASE_URL || '/',
+  base: BASE,
 })

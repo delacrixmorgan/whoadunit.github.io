@@ -1,0 +1,6 @@
+/* Missing details for one state */
+.g-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:22px}.g-top h1{font-size:clamp(38px,4.8vw,62px)}.g-top p{font-size:18px;margin-top:6px;max-width:46ch}
+.g-top .g-big{display:flex;align-items:end;gap:12px;margin:0;font-weight:700;line-height:1.15}.g-big b{font:800 clamp(56px,7vw,92px)/.8 Gabarito,sans-serif;letter-spacing:-.02em}.g-big span{width:min-content}
+.add{color:var(--ink);min-height:44px;border:0;border-radius:10px;background:var(--gold);font-weight:700;font-size:15px;padding:6px 14px;white-space:nowrap}.add::before{content:"+";font-weight:800;margin-right:6px}.add:hover{background:var(--ink);color:#fff}
+.nm b{font:700 17.5px/1.15 Gabarito,sans-serif;margin-bottom:2px}.nm span{display:block;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.g-k{font-weight:700;font-size:16px;margin:0 0 8px}
