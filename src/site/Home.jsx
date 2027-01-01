@@ -3,7 +3,7 @@ import FloorPlan from './FloorPlan.jsx'
 import { Gaps } from './HelpOut.jsx'
 import { useLanguage } from './language.jsx'
 import { usePopups } from './Popups.jsx'
-import { HIDE_WHILE_RETURNING, doneReturning, readSaved, writeSaved } from './saved.js'
+import { HIDE_EXAMPLE, HIDE_WHILE_RETURNING, doneReturning, readSaved, writeSaved } from './saved.js'
 import Search from './Search.jsx'
 import { loadSeats } from './seats.js'
 import Ticket from './Ticket.jsx'
@@ -16,7 +16,8 @@ export default function Home({ page }) {
   const { text } = useLanguage()
   const words = text.home
   const { say } = usePopups()
-  const [area, setArea] = useState(page.example)
+  const [example, setExample] = useState(page.example) // Shown until they choose someone
+  const [area, setArea] = useState(example)
   const [saved, setSaved] = useState(null) // The visitor's own area
   const [returning, setReturning] = useState(false)
   const [typed, setTyped] = useState('')
@@ -25,17 +26,21 @@ export default function Home({ page }) {
 
   useEffect(() => {
     const code = readSaved()
-    if (!code) return
     const request = ++latest.current
     loadSeats()
       .then((seats) => {
-        const mine = seats.area(code)
-        if (!mine) return writeSaved(null)
-        setSaved(mine)
-        setReturning(true)
-        // Unless they have already looked for someone else
-        if (request === latest.current) setArea(mine)
-      }, () => say(words.savedFailed))
+        const mine = code && seats.area(code)
+        if (mine) {
+          setSaved(mine)
+          setReturning(true)
+        } else if (code) writeSaved(null)
+        // They have already looked for someone else
+        if (request !== latest.current) return
+        if (mine) return setArea(mine)
+        const random = seats.randomArea()
+        setExample(random)
+        setArea(random)
+      }, () => code && say(words.savedFailed)) // Without one, the built-in example stays
       .finally(doneReturning)
   }, [])
 
@@ -65,7 +70,7 @@ export default function Home({ page }) {
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: HIDE_WHILE_RETURNING }} />
+      <script dangerouslySetInnerHTML={{ __html: `${HIDE_WHILE_RETURNING};${HIDE_EXAMPLE}` }} />
       <section className="hero">
         <div className="wrap">
           <div>
@@ -121,7 +126,7 @@ export default function Home({ page }) {
               </p>
             )}
           </section>
-          <p className="sr" role="status">{area === page.example ? '' : words.showing(area)}</p>
+          <p className="sr" role="status">{area === example ? '' : words.showing(area)}</p>
         </div>
       </section>
 

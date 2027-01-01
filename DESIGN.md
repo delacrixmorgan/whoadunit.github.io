@@ -87,7 +87,7 @@ You say where you live, and the counter prints two tickets: your MP and your ADU
 
 **Layout.** Content is up to 1200px wide, with side padding of 4% of the screen and never less than 20px. The layout changes at 1000px (the open state moves below the plan), 900px (one column) and 560px (phone).
 
-**Motion.** Tickets slide down and fade in like a printer, over 0.55 seconds. Buttons shrink slightly when pressed, and short messages fade in at the bottom. Links to a section scroll smoothly. Nothing else moves, and all of it stops when someone asks for reduced motion.
+**Motion.** Tickets feed out of a slot like a printer, over 0.7 seconds, the ADUN's just after the MP's. As each one comes out, its artwork unfolds from the centre, and the line under the tickets fades in. Buttons shrink slightly when pressed, and short messages fade in at the bottom. Links to a section scroll smoothly. Nothing else moves, and all of it stops when someone asks for reduced motion.
 
 ## 2. Colors
 

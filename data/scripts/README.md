@@ -16,14 +16,14 @@ Don't edit the two JSON files by hand: the next import overwrites them.
 ## Updating the data
 
 - **To correct a mistake:** edit the newest spreadsheet and run `npm run data:convert`.
-- **To publish a new release:** copy the newest spreadsheet, name it after the month (`2027.02.xlsx`), edit the copy and run `npm run data:convert`. Keep the older files: the change log is made by comparing each release with the one before it.
+- **To publish a new release:** copy the newest spreadsheet, name it after the month, with two digits (`2027.02.xlsx`, not `2027.2.xlsx`), edit the copy and run `npm run data:convert`. Keep the older files: the change log is made by comparing each release with the one before it.
 
 Then read what the command prints:
 
 - **Spellings corrected.** The script decides whether a changed name is the same person or someone new by how alike the names are. Check each pair it lists.
 - **Mobile numbers left out.** A mobile number is published only if `Contact source` has a link for `Phone`. To publish one, confirm it is a public office number, then add the link.
 
-The import stops, and writes nothing, if a seat is duplicated, the totals aren't 222 MPs and 600 ADUNs, or a code, date or source can't be read.
+The import stops, and writes nothing, if a release's file name isn't a year and two-digit month, a seat is duplicated, the totals aren't 222 MPs and 600 ADUNs, or a code, date or source can't be read.
 
 ---
 

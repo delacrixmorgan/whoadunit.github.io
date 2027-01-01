@@ -14,7 +14,11 @@ export function readSaved() {
 // someone who has saved their own, until theirs is ready. See .returning in site.css.
 export const HIDE_WHILE_RETURNING = `try{if(localStorage.getItem('${SAVED_KEY}'))document.documentElement.classList.add('returning')}catch{}`
 
-export const doneReturning = () => document.documentElement.classList.remove('returning')
+// The same for the homepage's built-in example, until a random one replaces it. If
+// that takes too long, the built-in one is shown in the meantime. See .picking in site.css.
+export const HIDE_EXAMPLE = `(function(c){c.add('picking');setTimeout(function(){c.remove('picking')},4000)})(document.documentElement.classList)`
+
+export const doneReturning = () => document.documentElement.classList.remove('returning', 'picking')
 
 /** Saves a seat code, or forgets it if given null. False if the browser blocks saving. */
 export function writeSaved(code) {

@@ -135,8 +135,9 @@ export const searchData = seats.map(forBrowser)
 
 const seatByCode = (code) => searchData.find((seat) => seat.code === code)
 
-// Shown on the homepage until someone searches, then as "Or try"
+// In the homepage's HTML. The browser swaps it for a random one: see Home.jsx.
 const EXAMPLE = seatByCode('SGR-N35')
+// Listed after "Or try"
 const SUGGESTIONS = ['SGR-N35', 'JHR-N46', 'P118'].map(seatByCode)
 
 const mpTotal = seats.filter((s) => s.level === 'mp').length

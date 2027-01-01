@@ -244,7 +244,14 @@ function compare(before, after) {
 // Main
 // ---------------------------------------------------------------------------
 
-const files = fs.readdirSync(XLSX_DIR).filter(f => /^\d{4}\.\d{2}\.xlsx$/.test(f)).sort();
+const isRelease = f => /^\d{4}\.(0[1-9]|1[0-2])\.xlsx$/.test(f);
+const spreadsheets = fs.readdirSync(XLSX_DIR);
+// A release named 2028.1.xlsx would otherwise be skipped, leaving the site on older data
+const misnamed = spreadsheets.filter(f => /^\d.*\.xlsx$/i.test(f) && !isRelease(f));
+if (misnamed.length) {
+  stop('data/xlsx', misnamed.map(f => `Rename "${f}": use the year and a two-digit month, like 2028.01.xlsx`));
+}
+const files = spreadsheets.filter(isRelease).sort();
 if (!files.length) stop('data/xlsx', ['No spreadsheet named like 2027.01.xlsx']);
 
 let before = readFirstBaseline();

@@ -147,7 +147,7 @@ Today only the homepage loads normally. Every other address returns "404 not fou
 
 **Optional, from you:** neighbourhood names for the 13 federal territory seats.
 
-**How it works now:** the page is [`src/site/Home.jsx`](src/site/Home.jsx). The build also writes `seats.json`, which the page fetches when someone starts to search, picks an example or has saved reps. To teach the search a new short form, add it to `SPELLINGS` in [`src/site/search.js`](src/site/search.js).
+**How it works now:** the page is [`src/site/Home.jsx`](src/site/Home.jsx). The build also writes `seats.json`, which the page fetches as it opens, to show the visitor's saved reps or, if they have none, a random ADUN and their MP. To teach the search a new short form, add it to `SPELLINGS` in [`src/site/search.js`](src/site/search.js).
 
 **Decided:**
 
@@ -216,7 +216,7 @@ Today only the homepage loads normally. Every other address returns "404 not fou
 
 **Decided:**
 
-- "Who to call" names the area it is showing, with a "Change area" link. Before anyone searches, it shows Kampung Tunku, the same example as the tickets.
+- "Who to call" names the area it is showing, with a "Change area" link. Before anyone searches, it shows the same random example as the tickets.
 - "Who to call" gives different advice by state where it needs to: who collects rubbish, who fixes street lights, what the council is called, and who handles land. Flooding doesn't tell people to wait two weeks.
 - The footer says profiles show sources and check dates "where we have them", as some seats have neither.
 - The import now records a date for each release: the newest "Last checked" date in the spreadsheet. Updates uses it for everything except new representatives, which show election day.
