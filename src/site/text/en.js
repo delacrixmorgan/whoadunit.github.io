@@ -484,10 +484,21 @@ const text = {
   },
 
   notFound: {
-    title: 'We can’t find that page',
-    lead: 'The link may be mistyped or out of date. Every seat is still here, so try searching for yours.',
+    title: 'We skipped number 404',
+    lead: 'There’s no page at this address. The link may be mistyped or out of date. Take another number and we’ll call a real seat.',
     home: 'Find my MP and ADUN',
     states: 'Browse by state',
+
+    serving: 'Now serving',
+    take: 'Take another number',
+    called: (seat) => `Now serving ${seat.code}: ${seat.seat}, ${seat.state}`,
+    failed: 'We couldn’t call a number. Check your connection and try again.',
+
+    yours: 'Your number',
+    nobody: 'Nobody’s coming',
+    ahead: 'Nobody ahead of you. No page, either.',
+    seat: { mp: 'MP seat', adun: 'ADUN seat' },
+    see: 'See this seat',
   },
 
   close: 'Close',

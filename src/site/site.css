@@ -357,7 +357,33 @@ main:has(> .ink:last-child) + .site-footer { border-top: 1px solid #444; }
 
 /* ---------- Page not found ---------- */
 
-.not-found { padding-top: clamp(28px, 6vw, 88px); }
+.not-found { min-height: 80vh; }
+
+/* A queue machine. The slip below it is a ticket, coming out of the slot. */
+.machine { padding: clamp(20px, 2.4vw, 30px); border-radius: 20px; background: var(--ink); color: #fff; }
+.machine :focus-visible { outline-color: #fff; }
+.machine-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.machine-top p { font-size: 18px; font-weight: 600; line-height: 1.2; }
+.machine-top .button { flex: none; padding-inline: 16px; border-color: var(--paper); background: var(--paper); color: var(--ink); }
+.machine-number {
+  height: 1em;
+  margin-top: 12px;
+  overflow: hidden;
+  color: var(--gold);
+  font: 800 clamp(56px, 10vw, 124px)/1 var(--heading);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+/* Every number in one column, moved up to show the last. It stops at each on the way. */
+.machine-count { display: block; transform: translateY(-75%); animation: count 2s steps(3) backwards; }
+.machine-count span { display: block; }
+@keyframes count { from { transform: none; } }
+.machine-slot { height: 12px; margin-top: 20px; border-radius: 6px; background: var(--ink-soft); }
+
+/* Its top edge sits just under the slot */
+.ticket.slip { margin: calc(-1 * clamp(20px, 2.4vw, 30px)) clamp(22px, 2.6vw, 34px) 0; border-radius: 0 0 20px 20px; }
+.slip-mark { display: grid; place-items: center; min-height: 190px; background: var(--gold); font: 800 110px/1 var(--heading); }
+.slip .ticket-stub b { font: 800 38px/1 var(--heading); text-align: center; }
 
 /* ---------- Search ---------- */
 
@@ -694,6 +720,7 @@ dialog::backdrop { background: rgb(26 23 20 / 0.55); }
 
 @media (max-width: 900px) {
   .hero > .wrap, .profile, .who, .latest { grid-template-columns: minmax(0, 1fr); }
+  .machine-number { font-size: min(17.5vw, 124px); }
 }
 
 /* The menu gets a row of its own, with the other language beside the logo */
@@ -737,7 +764,7 @@ dialog::backdrop { background: rgb(26 23 20 / 0.55); }
   .area > ul, .one-kind { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .ticket { grid-template-columns: 92px minmax(0, 1fr); mask: none; }
-  .ticket .tile { min-height: 150px; }
+  .ticket .tile, .slip-mark { min-height: 150px; }
   .ticket-text { padding: 16px; }
   .ticket-stub {
     grid-column: 1 / -1;
@@ -745,7 +772,9 @@ dialog::backdrop { background: rgb(26 23 20 / 0.55); }
     border-top: 3px dashed var(--line);
     border-left: 0;
   }
-  .ticket-stub .button { flex: 1; }
+  .ticket-stub .button, .slip .ticket-stub b { flex: 1; }
+
+  .slip-mark { font-size: 84px; }
 }
 
 /* The smallest phones, where "Putrajaya" only just fits its room */

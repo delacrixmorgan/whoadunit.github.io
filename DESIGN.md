@@ -87,7 +87,7 @@ You say where you live, and the counter prints two tickets: your MP and your ADU
 
 **Layout.** Content is up to 1200px wide, with side padding of 4% of the screen and never less than 20px. The layout changes at 1000px (the open state moves below the plan), 900px (one column) and 560px (phone).
 
-**Motion.** Tickets feed out of a slot like a printer, over 0.7 seconds, the ADUN's just after the MP's. As each one comes out, its artwork unfolds from the centre, and the line under the tickets fades in. Buttons shrink slightly when pressed, and short messages fade in at the bottom. When someone changes language, the old page fades into the new one over 0.4 seconds, with the same tickets already in place. Links to a section scroll smoothly. Nothing else moves, and all of it stops when someone asks for reduced motion.
+**Motion.** Tickets feed out of a slot like a printer, over 0.7 seconds, the ADUN's just after the MP's. As each one comes out, its artwork unfolds from the centre, and the line under the tickets fades in. Buttons shrink slightly when pressed, and short messages fade in at the bottom. When someone changes language, the old page fades into the new one over 0.4 seconds, with the same tickets already in place. Links to a section scroll smoothly. On the page for a wrong address, the queue display counts 401, 402, 403, 405 over 2 seconds, and each new slip feeds out like a ticket. Nothing else moves, and all of it stops when someone asks for reduced motion.
 
 ## 2. Colors
 
@@ -142,6 +142,9 @@ A 3px ink outline shows what is chosen or being pointed at, such as a counter or
 Artwork, then details, then a stub with the buttons behind a dashed line, with a half circle cut out at each end. On phones the stub becomes a row along the bottom, without the cut-outs. The details read: role, name, seat and state, party.
 
 The first contact button is solid and the rest are outlined. If we don't have a phone number or an email, leave that button out. If we have neither, show "Add contact". A vacant seat gets the beige ticket with "This seat is empty" and only Share.
+
+### Queue machine
+Only on the page for a wrong address. An ink panel with "Now serving" and a large gold number, which counts up and skips 404. The slip under its slot is a ticket: beige for the missing page, then green or violet for each seat called. "Take another number" calls any seat that somebody holds, and the slip links to it. It names the seat, not the person.
 
 ### Tile artwork
 Drawn from the seat's code and mirrored four ways, in green or violet with gold and paper. The same code always gives the same pattern, so it stays when someone new is elected. A shape never takes the colour of what it sits on, and the light shade and paper never sit on each other, so every pattern is easy to see.

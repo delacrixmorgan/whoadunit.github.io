@@ -491,10 +491,21 @@ const text = {
   },
 
   notFound: {
-    title: 'Halaman ini tidak dijumpai',
-    lead: 'Pautan itu mungkin tersilap taip atau sudah lapuk. Semua kerusi masih ada di sini, jadi cuba cari kerusi anda.',
+    title: 'Nombor 404 dilangkau',
+    lead: 'Tiada halaman di alamat ini. Pautan itu mungkin tersilap taip atau sudah lapuk. Ambil nombor lain dan kami akan panggil kerusi yang memang ada.',
     home: 'Cari MP dan ADUN saya',
     states: 'Lihat mengikut negeri',
+
+    serving: 'Sedang dilayan',
+    take: 'Ambil nombor lain',
+    called: (seat) => `Sedang dilayan ${seat.code}: ${seat.seat}, ${stateName(seat.state)}`,
+    failed: 'Nombor tidak dapat dipanggil. Semak sambungan internet anda dan cuba lagi.',
+
+    yours: 'Nombor giliran anda',
+    nobody: 'Tiada siapa di sini',
+    ahead: 'Tiada orang di hadapan anda. Halaman pun tiada.',
+    seat: { mp: 'Kerusi MP', adun: 'Kerusi ADUN' },
+    see: 'Lihat kerusi',
   },
 
   close: 'Tutup',

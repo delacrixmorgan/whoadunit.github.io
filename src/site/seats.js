@@ -5,7 +5,7 @@ import { openState } from './seat.js'
 
 let loading
 
-/** Resolves to { find(typed), area(code), randomArea(), state(name) }. If it fails, the next call tries again. */
+/** Resolves to { find(typed), area(code), randomArea(), randomSeat(not), state(name) }. If it fails, the next call tries again. */
 export function loadSeats() {
   loading ??= fetch(href('/seats.json'))
     .then((response) => {
@@ -44,6 +44,11 @@ function prepare(seats) {
     randomArea() {
       const held = seats.filter((s) => s.level === 'adun' && s.name && byCode.get(s.federalCode).name)
       return area(held[Math.floor(Math.random() * held.length)].code)
+    },
+    /** Any seat somebody holds, other than the one with the code `not`. */
+    randomSeat(not) {
+      const held = seats.filter((s) => s.name && s.code !== not)
+      return held[Math.floor(Math.random() * held.length)]
     },
   }
 }
